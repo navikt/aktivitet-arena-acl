@@ -37,8 +37,9 @@ class OppfolgingClientTest {
 		""".trimIndent()
 
 		WireMock.givenThat(
-			WireMock.get(WireMock.urlEqualTo("/veilarboppfolging/api/v2/oppfolging/perioder?fnr=123"))
+			WireMock.post(WireMock.urlEqualTo("/veilarboppfolging/api/v3/oppfolging/hent-perioder"))
 				.withHeader("Authorization", WireMock.equalTo("Bearer $proxyToken"))
+				.withRequestBody(WireMock.equalToJson("""{"fnr":"123"}"""))
 				.willReturn(
 					WireMock.aResponse()
 						.withStatus(200)

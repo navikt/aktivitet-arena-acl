@@ -3,8 +3,10 @@ package no.nav.arena_tiltak_aktivitet_acl.clients.oppfolging
 import tools.jackson.module.kotlin.readValue
 import no.nav.arena_tiltak_aktivitet_acl.utils.ObjectMapper
 import no.nav.common.rest.client.RestClient.baseClient
+import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
 import java.util.function.Supplier
 
 class OppfolgingClientImpl(
@@ -15,10 +17,14 @@ class OppfolgingClientImpl(
 
 	override fun hentOppfolgingsperioder(fnr: String): List<Oppfolgingsperiode> {
 
+		val requestBody = ObjectMapper.get()
+			.writeValueAsString(mapOf("fnr" to fnr))
+			.toRequestBody("application/json; charset=utf-8".toMediaType())
+
 		val request = Request.Builder()
-			.url("$baseUrl/veilarboppfolging/api/v2/oppfolging/perioder?fnr=${fnr}")
+			.url("$baseUrl/veilarboppfolging/api/v3/oppfolging/hent-perioder")
 			.addHeader("Authorization", "Bearer ${tokenProvider.get()}")
-			.get()
+			.post(requestBody)
 			.build()
 
 		httpClient.newCall(request).execute().use { response ->
