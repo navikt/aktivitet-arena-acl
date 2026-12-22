@@ -22,9 +22,14 @@ jobs:
   deploy:
     name: Deploy to ${{ inputs.environment }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Deploy application to ${{ inputs.environment }}
         uses: nais/deploy/actions/deploy@v3
         env:
@@ -34,7 +39,7 @@ jobs:
           TELEMETRY: ${{ inputs.TELEMETRY }}
       - name: Slack Notification (deploy failure)
         if: failure()
-        uses: rtCamp/action-slack-notify@v2
+        uses: rtCamp/action-slack-notify@06cc13f74fa8d4d2296c09455d91e9453e4025f4 # v2
         env:
           SLACK_COLOR: danger
           SLACK_USERNAME: Github Actions
