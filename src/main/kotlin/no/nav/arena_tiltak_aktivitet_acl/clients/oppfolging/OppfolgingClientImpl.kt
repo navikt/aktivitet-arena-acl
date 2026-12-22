@@ -30,7 +30,7 @@ class OppfolgingClientImpl(
 		httpClient.newCall(request).execute().use { response ->
 
 			if (!response.isSuccessful) {
-				throw RuntimeException("Klarte ikke å hente oppfølgingsperioder. fnr=${fnr} status=${response.code}")
+				throw RuntimeException("Klarte ikke å hente oppfølgingsperioder. status=${response.code}")
 			}
 
 			val body = response.body?.string() ?: throw RuntimeException("Body is missing")
